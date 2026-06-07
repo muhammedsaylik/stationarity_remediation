@@ -26,7 +26,7 @@ The Standard Cauchy Distribution $\mathcal{C}(0,1)$ was explicitly selected over
 
 ---
 
-### Phase 2: Volatility Stability Proof (Homoskedasticity)
+### Phase 2: Empirical Evidence of Volatility Stability
 To test if the models are truly stable over time, the simulated series was split into two equal time windows to track variance shifts caused by Cauchy anomalies:
 
 * **Diff Only Model** * First Half Std: `26.6572`
@@ -39,7 +39,7 @@ To test if the models are truly stable over time, the simulated series was split
 ##  Core Insights & Methodology Review
 
 ### 1. The P-Value Trap (The Limitation of `Diff Only`)
-While the **Differencing Only** strategy successfully achieved joint stationarity under formal p-value thresholds ($ADF_p < 0.05$ and $KPSS_p > 0.05$), it completely failed the **Homoskedasticity (Constant Variance)** assumption. Standard deviation exploded by **324%** in the second half of the data, proving that pure differencing leaves the model highly vulnerable to future structural shocks.
+While the **Differencing Only** strategy successfully achieved joint stationarity under formal p-value thresholds ($ADF_p < 0.05$ and $KPSS_p > 0.05$), it completely failed the **Homoskedasticity (Constant Variance)** assumption. Standard deviation exploded by **324%** in the second half of the data, suggesting that pure differencing remains sensitive to extreme shocks to future structural shocks.
 
 ### 2. The Superiority of the Hybrid Framework (`Box-Cox + Diff`)
 By implementing a sequential pipeline:
@@ -48,4 +48,5 @@ $$\text{Raw Series} \xrightarrow{\text{Box-Cox Transform}} \text{Stabilize Varia
 
 We compressed the volatility gap down to a minimal fraction ($1.75$ vs $5.39$). 
 
-**Final Verdict:** The **Box-Cox + Diff** framework is the mathematically superior choice. It guarantees that the transformed series is not just structurally stationary in mean, but inherently **robust** against future extreme outliers and explosive variance.
+
+**Final Verdict:** In this simulation, the **Box-Cox + Diff** framework demonstrated stronger variance stabilization and greater **robustness** against extreme shocks than the individual transformation methods.
